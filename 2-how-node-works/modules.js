@@ -18,3 +18,7 @@ const { add, multiply } = require("./test-module-2");
 console.log(multiply(2, 5));
 
 // Caching
+// calling the function ("using `()` after the require")
+require("./test-module-3")();
+require("./test-module-3")();
+require("./test-module-3")();
