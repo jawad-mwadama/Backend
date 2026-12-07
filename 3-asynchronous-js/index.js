@@ -1,3 +1,4 @@
+const { log } = require("console");
 const fs = require("fs");
 const superagent = require("superagent");
 
@@ -28,7 +29,7 @@ const writeFilePro = (file, data) => {
 // the then method only handles fulfilled promises..
 // we use the catch method to catch errors of the unsuccesfull(rejected promises)
 
-const getDogpIC = async () => {
+const getDogPic = async () => {
   try {
     const data = await readFilePro(`${__dirname}/dog.txt`);
     console.log(`Breed :${data}`);
@@ -42,23 +43,21 @@ const getDogpIC = async () => {
     console.log("Random dog image saved to file");
   } catch (err) {
     console.log(err);
+    throw err;
   }
+  //Resolved value of the promise
+  return "2: Ready 🐶";
 };
 
-getDogpIC();
+(async () => {
+  try {
+    console.log("1: Will get dog pics");
 
-/*readFilePro(`${__dirname}/dog.txt`)
-  .then((data) => {
-    console.log(`Breed :${data}`);
-    return superagent.get(`https://dog.ceo/api/breed/${data}/images/random`);
-  })
-  .then((res) => {
-    console.log(res.body.message);
-    return writeFilePro("dog-img.txt", res.body.message);
-  })
-  .then(() => {
-    console.log("Random dog image saved to file");
-  })
-  .catch((err) => {
-    console.log(err.message);
-  });*/
+    const x = await getDogPic();
+    console.log(x);
+
+    console.log("3:Done getiing dog pics");
+  } catch (err) {
+    console.log("Error 🧨");
+  }
+})();
