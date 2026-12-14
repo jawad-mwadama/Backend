@@ -4,5 +4,10 @@ url: 127.0.0.1:3000/api/v1/tours
 method: POST
 body:
   type: json
-  content: ""
+  content: |-
+    {
+        "name": "Test",
+        "duration":10,
+        "difficulty": "easy"
+    }
 order: 2000
