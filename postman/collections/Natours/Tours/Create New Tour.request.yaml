@@ -8,6 +8,7 @@ body:
     {
         "name": "Test",
         "duration":10,
-        "difficulty": "easy"
+        "difficulty": "easy",
+        "price":100
     }
 order: 1000
